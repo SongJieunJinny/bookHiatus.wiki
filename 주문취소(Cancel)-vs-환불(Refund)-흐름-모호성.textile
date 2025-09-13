@@ -6,7 +6,6 @@
 
 ⛔ *Before*
 <pre><code>
-***
 _// 하나의 메소드에서 취소/환불 모두 처리 (로직 혼재)_
 @PostMapping("/payment/cancel")
 public String cancelPayment(@RequestParam Long orderId) {
