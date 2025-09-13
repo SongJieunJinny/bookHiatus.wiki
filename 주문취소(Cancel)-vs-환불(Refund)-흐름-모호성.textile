@@ -39,4 +39,4 @@ public String requestRefund(@RequestBody RefundVO refund) {
 
 
 👉 *Cancel* = *배송 전 단순 결제 취소*,
-👉 *Refund* = *배송 후 환불 요청* + *처리*로 명확히 분리.
+👉 *Refund* = *배송 후 환불 요청* + *처리* 로 명확히 분리.
