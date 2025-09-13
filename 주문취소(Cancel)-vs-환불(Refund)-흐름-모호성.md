@@ -1,11 +1,11 @@
-*문제 배경*
+***문제 배경***
 
 처음에는 결제 취소와 환불을 같은 컨트롤러에서 처리했다.
 
 그러나 배송 전 취소 / 배송 후 환불을 구분하지 않아 로직이 꼬였고,
 관리자 환불관리 페이지(adminRefund.jsp)에서도 API 호출이 중복되는 문제가 발생했다.
 
-⛔ *Before*
+⛔ ***Before***
 <pre><code>
 _// 하나의 메소드에서 취소/환불 모두 처리 (로직 혼재)_
 @PostMapping("/payment/cancel")
@@ -19,7 +19,7 @@ public String cancelPayment(@RequestParam Long orderId) {
     return "success";
 }</code></pre>
 
-✅ *After*
+✅ ***After***
 <pre><code>
 _// 배송 전: 단순 취소_
 @PostMapping("/payment/cancel")
