@@ -14,7 +14,7 @@ UX 단순화: orderKey를 즉시 발급해 화면에서 복사 가능하게 할�
 
 ⛔ **Before**
 <pre><code>
-__// 비회원 주문 조회 (이메일 + 비밀번호 → 보안 취약)__
+_// 비회원 주문 조회 (이메일 + 비밀번호 → 보안 취약)_
 @PostMapping("/guest/order/view")
 public OrderVO viewGuestOrder(@RequestParam String email, @RequestParam String pw) {
     return guestService.findByEmailAndPw(email, pw);
@@ -22,7 +22,7 @@ public OrderVO viewGuestOrder(@RequestParam String email, @RequestParam String p
 
 ✅ **After**
 <pre><code>
-__// 비회원 주문 조회 (orderKey + email 조합만 허용)__
+_// 비회원 주문 조회 (orderKey + email 조합만 허용)_
 @PostMapping("/guest/order/view")
 public OrderVO viewGuestOrder(@RequestParam String email, @RequestParam String orderKey) {
     return guestService.findByOrderKey(email, orderKey);
