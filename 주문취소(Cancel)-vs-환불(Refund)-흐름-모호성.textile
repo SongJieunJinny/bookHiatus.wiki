@@ -19,7 +19,8 @@ public String cancelPayment(@RequestParam Long orderId) {
 }</code></pre>
 
 ✅ *After*
-<pre><code>_// 배송 전: 단순 취소_
+<pre><code>
+_// 배송 전: 단순 취소_
 @PostMapping("/payment/cancel")
 public String cancelBeforeShipping(@RequestParam Long orderId) {
     OrderVO order = orderService.find(orderId);
