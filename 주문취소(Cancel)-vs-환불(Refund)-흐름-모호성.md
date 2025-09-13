@@ -7,29 +7,29 @@
 
 ⛔ ***Before***
 <pre><code>
-_// 하나의 메소드에서 취소/환불 모두 처리 (로직 혼재)_
+__// 하나의 메소드에서 취소/환불 모두 처리 (로직 혼재)__
 @PostMapping("/payment/cancel")
 public String cancelPayment(@RequestParam Long orderId) {
     OrderVO order = orderService.find(orderId);
     if ("배송중".equals(order.getStatus())) {
-        refundService.refund(order); _// 환불_
+        refundService.refund(order); __// 환불__
     } else {
-        paymentService.cancel(order); _// 단순 취소_
+        paymentService.cancel(order); __// 단순 취소__
     }
     return "success";
 }</code></pre>
 
 ✅ ***After***
 <pre><code>
-_// 배송 전: 단순 취소_
+__// 배송 전: 단순 취소__
 @PostMapping("/payment/cancel")
 public String cancelBeforeShipping(@RequestParam Long orderId) {
     OrderVO order = orderService.find(orderId);
     if (!"배송전".equals(order.getStatus())) throw new IllegalStateException();
-    return paymentService.cancel(order); _// PG사 결제 취소 API 호출_
+    return paymentService.cancel(order); __// PG사 결제 취소 API 호출__
 }
 
-_// 배송 후: 환불 처리_
+__// 배송 후: 환불 처리__
 @PostMapping("/refund/request")
 public String requestRefund(@RequestBody RefundVO refund) {
     OrderVO order = orderService.find(refund.getOrderId());
@@ -39,6 +39,6 @@ public String requestRefund(@RequestBody RefundVO refund) {
 }</code></pre>
 
 
-👉 *Cancel* = *배송 전 단순 결제 취소*,
+👉 ***Cancel*** = ***배송 전 단순 결제 취소***,
 
-👉 *Refund* = *배송 후 환불 요청* + *처리* 로 명확히 분리.
+👉 ***Refund*** = ***배송 후 환불 요청*** + ***처리*** 로 명확히 분리.
