@@ -1,5 +1,3 @@
-# 📖 API Reference (발췌)
-
 ## 👤 User&Guest (사용자 기능)
 
 ### 👤 회원 인증 & 관리
