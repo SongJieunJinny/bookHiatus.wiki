@@ -12,11 +12,11 @@ public String readyPayment(@RequestBody PaymentVO vo) {
     if (session.getAttribute("userId") != null) {
         vo.setUserId((String) session.getAttribute("userId"));
     }
-    _// 비회원 처리도 동일 로직 → orderKey 누락 위험_
+    _// 비회원 처리도 동일 로직_ → _orderKey 누락 위험_
     return paymentService.ready(vo);
 }</code></pre>
 
-✅ After
+✅ *After*
 <pre><code>
 _// 회원 전용 결제_
 @PostMapping("/payment/ready/member")
